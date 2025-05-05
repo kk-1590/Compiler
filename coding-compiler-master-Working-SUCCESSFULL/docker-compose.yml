@@ -1,0 +1,60 @@
+# Don't use this for PRODUCTION SERVER
+version: '3.8'
+
+services:
+  database:
+    image: postgres:14
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: cmp
+    networks:
+      - backend
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - backend
+
+  redis:
+    image: redis
+    ports:
+      - "6379:6379"
+    networks:
+      - backend
+
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - database
+      - redis
+      - rabbitmq
+    environment:
+      DATABASE_URL: postgres://postgres:123@database:5432/cmp
+      REDIS_URL: redis://redis:6379
+      RABBITMQ_URL: amqp://rabbitmq
+
+      # 👇 REQUIRED ENV VARIABLES
+      RABBIT_MQ_URI: amqp://rabbitmq
+      RABBIT_MQ_CODE_EXECUTION_QUEUE: code_execution_queue
+      REDIS_TTL: 3600
+      API_GTAEWAY_PORT: 3000
+
+    # 👇 Mount the host Docker socket so the app can spin up containers
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+    networks:
+      - backend
+
+networks:
+  backend:
+    name: coding-compiler-backend
+    driver: bridge
