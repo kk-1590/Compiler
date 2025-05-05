@@ -1,0 +1,40 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 90
+    },
+    "auditLog": "logs/.de8b2cb7f10173f52def18ef1548e0d9bbb2c0be-audit.json",
+    "files": [
+        {
+            "date": 1743514324500,
+            "name": "logs\\2025-04-01-combined.log",
+            "hash": "e3361434019c5db971ce9d608aaa47170c650499b1449b2ddbc1035a82f18df7"
+        },
+        {
+            "date": 1744451054919,
+            "name": "logs/2025-04-12-combined.log",
+            "hash": "57c76e1b130efa1a634edfe1fcfb1561bd3ea1a3b8504a96877f2be2856d7c19"
+        },
+        {
+            "date": 1744605570504,
+            "name": "logs/2025-04-14-combined.log",
+            "hash": "924811ac610ce2648aefa61d50874a4f3098c4d054daa3917e195240329c1bb5"
+        },
+        {
+            "date": 1746250360730,
+            "name": "logs/2025-05-03-combined.log",
+            "hash": "2a63571978fc3586780f07616ab70fb2ee7bd6ea44a6a0dc82608468148d6dc5"
+        },
+        {
+            "date": 1746297000002,
+            "name": "logs/2025-05-04-combined.log",
+            "hash": "d73fb7bdddffdfbc77b70bd246bae01518a6f56baa4d2573acb7a64ab7b4f3b2"
+        },
+        {
+            "date": 1746383400002,
+            "name": "logs/2025-05-05-combined.log",
+            "hash": "2b944e9b87c9df7525b73d2dbd33c0bf048088ca9d2f47649a196eb141e189c4"
+        }
+    ],
+    "hashType": "sha256"
+}

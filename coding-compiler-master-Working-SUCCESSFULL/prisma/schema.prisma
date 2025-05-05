@@ -1,0 +1,54 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProgrammingLanguages {
+  CPP     @map("cpp")
+  JAVA    @map("openjdk")
+  PYTHON3 @map("python")
+  C       @map("c")
+  @@map("programming_languages")
+}
+
+
+enum SubmissionStatus {
+  CREATED    @map("created")
+  IN_PROCESS @map("in_process")
+  SUCCESS    @map("success")
+  FAILURE    @map("failure")
+  @@map("submission_status")
+}
+
+enum ExecutionStatus {
+  MEMORY_LIMIT_EXCEEDED   @map("memory_limit_exceeded")
+  RUNTIME_ERROR           @map("runtime_error")
+  SUCCESSFUL_EXECUTION    @map("successful_execution")
+  TIME_LIMIT_EXCEEDED     @map("time_limit_exceeded")
+  OUTPUT_LIMIT_EXCEEDED   @map("output_limit_exceeded")
+  UNKNOWN_EXECUTION_ERROR @map("unknown_execution_error")
+  @@map("execution_status")
+}
+
+model ExecutionSubmissions {
+  submission_id          String   @id @db.Uuid
+  programming_language   ProgrammingLanguages
+  submission_status      SubmissionStatus  @default(CREATED)
+  source_code            String
+  input_array            String[]
+  compilation_error      String?
+  execution_status       ExecutionStatus[]
+  execution_output       String[]
+  execution_time         String[]
+  date_created           DateTime    @default(now())
+  date_modified          DateTime    @updatedAt
+  metadata               String?
+  @@map("execution_submissions")
+}
