@@ -20,6 +20,9 @@ RUN npm install -g @nestjs/cli
 COPY entrypoint.sh /app/entrypoint.sh
 RUN chmod +x /app/entrypoint.sh
 
+# Build the app (this is what was missing!)
+RUN npm run build
+
 # Expose the application port
 EXPOSE 3000
 
