@@ -1,5 +1,10 @@
 #!/bin/sh
 
+# Force script to run from the NestJS workspace root
+cd /app
+
+echo "✅ Current working directory: $(pwd)"
+
 echo "🟡 Installing dependencies..."
 npm install
 npm install -g wait-on
