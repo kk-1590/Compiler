@@ -34,6 +34,11 @@ enum ExecutionStatus {
   TIME_LIMIT_EXCEEDED     @map("time_limit_exceeded")
   OUTPUT_LIMIT_EXCEEDED   @map("output_limit_exceeded")
   UNKNOWN_EXECUTION_ERROR @map("unknown_execution_error")
+  FLOATING_POINT_EXCEPTION @map("floating_point_exception")
+  EXIT_CODE_134 @map("exit_code_134")
+  EXIT_CODE_136 @map("exit_code_136")
+  EXIT_CODE_139 @map("exit_code_139")
+  EXIT_CODE_137 @map("exit_code_137")
   @@map("execution_status")
 }
 

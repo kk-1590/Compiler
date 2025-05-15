@@ -104,9 +104,18 @@ export class ScriptGenerator {
       `      echo 0 >> result/status.out\n` +
       `    elif [ $ret -eq 1 ]; then\n` +
       `      echo 1 >> result/status.out\n` +
+      `    elif [ $ret -eq 136 ]; then\n` +
+      `      rm result/output\${i}.out\n` +
+      `      echo 136 >> result/status.out\n` +
+      `    elif [ $ret -eq 137 ]; then\n` +
+      `      rm result/output\${i}.out\n` +
+      `      echo 137 >> result/status.out\n` +
       `    elif [ $ret -eq 139 ]; then\n` +
       `      rm result/output\${i}.out\n` +
-      `      echo 2 >> result/status.out\n` +
+      `      echo 139 >> result/status.out\n` +
+      `    elif [ $ret -eq 134 ]; then\n` +
+      `      rm result/output\${i}.out\n` +
+      `      echo 134 >> result/status.out\n` +
       `    elif [ $ret -eq 124 ]; then\n` +
       `      rm result/output\${i}.out\n` +
       `      echo 3 >> result/status.out\n` +
@@ -115,7 +124,7 @@ export class ScriptGenerator {
       `      echo 4 >> result/status.out\n` +
       `    else\n` +
       `      rm result/output\${i}.out\n` +
-      `      echo 5 >> result/status.out\n` +
+      `      echo 5,$ret >> result/status.out\n` +
       `    fi\n` +
       `done\n`;
   
