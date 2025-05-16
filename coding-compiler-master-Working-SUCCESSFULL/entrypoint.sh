@@ -11,6 +11,7 @@ npm install -g wait-on
 
 echo "🟡 Installing NestJS CLI globally..."
 npm install -g @nestjs/cli
+npm install --save-dev @types/node
 
 echo "🟡 Running Prisma migrations BEFORE build..."
 npx prisma migrate dev --name init || echo "Prisma migration 'init' may already exist."

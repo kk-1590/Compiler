@@ -30,7 +30,7 @@ export class ScriptGenerator {
       extension   : ".java",
     },
     C: {
-      compilation : "gcc -Werror main.c -o exec",
+      compilation : "gcc -Werror -fsanitize=address main.c -o exec",
       execution   : "./exec",
       extension   : ".c",
     },
@@ -121,7 +121,7 @@ export class ScriptGenerator {
       `      echo 3 >> result/status.out\n` +
       `    elif [ $ret -eq 153 -o $ret -eq 120 ]; then\n` +
       `      rm result/output\${i}.out\n` +
-      `      echo 4 >> result/status.out\n` +
+      `      echo 153 >> result/status.out\n` +
       `    else\n` +
       `      rm result/output\${i}.out\n` +
       `      echo 5,$ret >> result/status.out\n` +

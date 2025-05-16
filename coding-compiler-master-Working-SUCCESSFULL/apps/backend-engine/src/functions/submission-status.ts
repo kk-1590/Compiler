@@ -1,4 +1,4 @@
-import { encodeFileBase64String, getSuccessExecutionStatus, getSuccessExecutionTime } from '../functions';
+import { encodeBase64String, encodeFileBase64String, getSuccessExecutionStatus, getSuccessExecutionTime } from '../functions';
 import { ExecutionStatus } from '@prisma/client';
 
 async function handleCompilationErrorResponse(resultPath : string) : Promise<string>
@@ -21,19 +21,23 @@ async function handleSuccessExecutionResponse(resultPath : string) : Promise<{ e
     }
     else if((executionStatus[i] == ExecutionStatus.EXIT_CODE_136)){
       const out:string = "Runtime Error: Your program encountered a floating-point exception, such as division by zero or invalid arithmetic operation, causing it to terminate unexpectedly.";
-      executionOutput.push(out);
+      executionOutput.push(btoa(out));
     }
     else if((executionStatus[i] == ExecutionStatus.EXIT_CODE_134)){
       const out:string = "Runtime Error: Your program was aborted due to a critical failure such as an uncaught exception, assertion failure, or other fatal error detected during execution. This can happen because of out-of-range access, invalid operations, failed assertions, or abrupt termination by the runtime environment.";
-      executionOutput.push(out);
+      executionOutput.push(encodeBase64String(out));
     }
     else if((executionStatus[i] == ExecutionStatus.EXIT_CODE_137)){
       const out:string = "Execution Terminated: Your program was forcefully killed by the system, likely due to exceeding memory limits or manual termination. Please check your code for excessive memory usage.";
-      executionOutput.push(out);
+      executionOutput.push(btoa(out));
     }
     else if((executionStatus[i] == ExecutionStatus.EXIT_CODE_139)){
       const out:string = "Runtime Error: Your program crashed due to invalid memory access (segmentation fault). This can happen because of null pointer dereferencing, out-of-bounds array access, use of freed memory, stack overflow, or other memory-related errors.";
-      executionOutput.push(out);
+      executionOutput.push(btoa(out));
+    }
+    else if((executionStatus[i] == ExecutionStatus.EXIT_CODE_153)){
+      const out:string = "File size limit exceeded: Your program generated output exceeding the allowed file size limit and was terminated by the system.";
+      executionOutput.push(btoa(out));
     }
     else {      
       const ecout : string = await encodeFileBase64String(resultPath,`status.out`);

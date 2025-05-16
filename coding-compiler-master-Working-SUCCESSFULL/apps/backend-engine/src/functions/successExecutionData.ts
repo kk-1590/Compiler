@@ -41,7 +41,7 @@ async function getSuccessExecutionStatus(filePath: string): Promise<ExecutionSta
         status.push(ExecutionStatus.EXIT_CODE_139);
       }
       else if (code == "153" || code == "120") { 
-        status.push(ExecutionStatus.RUNTIME_ERROR);
+        status.push(ExecutionStatus.EXIT_CODE_153);
       }
       else {
         status.push(ExecutionStatus.UNKNOWN_EXECUTION_ERROR);

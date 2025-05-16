@@ -39,6 +39,7 @@ enum ExecutionStatus {
   EXIT_CODE_136 @map("exit_code_136")
   EXIT_CODE_139 @map("exit_code_139")
   EXIT_CODE_137 @map("exit_code_137")
+  EXIT_CODE_153 @map("exit_code_153")
   @@map("execution_status")
 }
 

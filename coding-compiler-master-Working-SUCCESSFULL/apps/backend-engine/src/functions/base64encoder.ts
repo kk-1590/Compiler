@@ -18,5 +18,8 @@ async function encodeFileBase64String(path: string, fileName: string): Promise<s
   const encodedFile = fileData.toString('base64');
   return encodedFile;
 }
+ function encodeBase64String(path: string): string{  
+  return Buffer.from(path).toString('base64');
+}
 
-export {encodeFileBase64String};
+export {encodeFileBase64String,encodeBase64String};
