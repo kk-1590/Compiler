@@ -39,6 +39,19 @@ async function handleSuccessExecutionResponse(resultPath : string) : Promise<{ e
       const out:string = "File size limit exceeded: Your program generated output exceeding the allowed file size limit and was terminated by the system.";
       executionOutput.push(btoa(out));
     }
+    else if((executionStatus[i] == ExecutionStatus.MEMORY_LIMIT_EXCEEDED)){
+      const out:string = "Memory limit exceeded: Your program used more memory than the allowed limit and was terminated by the system.";
+      executionOutput.push(btoa(out));
+    }
+    else if((executionStatus[i] == ExecutionStatus.TIME_LIMIT_EXCEEDED)){
+      const out:string = "Time limit exceeded: Your program took too long to execute and was terminated by the system.";
+      executionOutput.push(btoa(out));
+    }
+    else if((executionStatus[i] == ExecutionStatus.OUTPUT_LIMIT_EXCEEDED)){
+      const out:string = "Output limit exceeded: Your program generated more output than the allowed limit and was terminated by the system.";
+      executionOutput.push(btoa(out));
+    }
+    
     else {      
       const ecout : string = await encodeFileBase64String(resultPath,`status.out`);
       executionOutput.push(ecout);      
