@@ -2,16 +2,16 @@
 version: '3.8'
 
 services:
-  database:
-    image: postgres:14
-    ports:
-      - "5434:5432"
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 123
-      POSTGRES_DB: cmp
-    networks:
-      - backend
+  # database:
+  #   image: postgres:14
+  #   ports:
+  #     - "5434:5432"
+  #   environment:
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: 123
+  #     POSTGRES_DB: cmp
+  #   networks:
+  #     - backend
 
   rabbitmq:
     image: rabbitmq:3-management
@@ -33,11 +33,12 @@ services:
     ports:
       - "3000:3000"
     depends_on:
-      - database
+      # - database
       - redis
       - rabbitmq
     environment:
-      DATABASE_URL: postgres://postgres:123@database:5432/cmp
+      # DATABASE_URL: postgres://postgres:123@database:5432/cmp
+      DATABASE_URL: postgres://nest_user:12345678@192.168.1.91:5432/nest_db
       REDIS_URL: redis://redis:6379
       RABBITMQ_URL: amqp://rabbitmq
 
