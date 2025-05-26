@@ -6,6 +6,7 @@ import { Request, Response } from 'express';
 export class RequestMiddleware implements NestMiddleware {
   private readonly logger = new AppLogger(RequestMiddleware.name);
   use(req: Request, res: Response, next: () => void) {
+    
     const { method, originalUrl, body } = req;
     next();
     const { statusCode, header } = res;
