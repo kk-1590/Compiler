@@ -14,12 +14,12 @@ export class CheckStatusService {
   async submissionStatus(submissionId : string) : Promise<ExecutionSubmissions>
   {
     this.logger = new AppLogger(submissionId);
-    const cachedSubmission : ExecutionSubmissions  = await this.cacheManager.get(submissionId);
-    if (cachedSubmission) 
-    {
-      this.logger.info("DATA RETRIVED CACHE");
-      return cachedSubmission;
-    }
+    // const cachedSubmission : ExecutionSubmissions  = await this.cacheManager.get(submissionId);
+    // if (cachedSubmission) 
+    // {
+    //   this.logger.info("DATA RETRIVED CACHE");
+    //   return cachedSubmission;
+    // }
     const submission: ExecutionSubmissions = await this.db.executionSubmissions.findUnique
     (
       { where: { submission_id: submissionId } 
