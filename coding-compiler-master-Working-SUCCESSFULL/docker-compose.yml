@@ -56,7 +56,30 @@ services:
       - backend
     restart: always
     
-      
+
+consumer:
+    build: .
+    command: npm run consume  
+    depends_on:
+      - rabbitmq
+      - database
+      - redis
+    environment:
+      RABBIT_MQ_URI: amqp://rabbitmq
+      RABBIT_MQ_CODE_EXECUTION_QUEUE: code_execution_queue
+      # DATABASE_URL: postgres://postgres:123@database:5432/cmp
+      DATABASE_URL: postgres://nest_user:12345678@192.168.1.91:5432/nest_db
+      REDIS_URL: redis://redis:6379
+      REDIS_TTL: 3600                         
+      API_GTAEWAY_PORT: 3000  
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - backend
+    restart: always
+
+
+
 networks:
   backend:
     name: coding-compiler-backend
