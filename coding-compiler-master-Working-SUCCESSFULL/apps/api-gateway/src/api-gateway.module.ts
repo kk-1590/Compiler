@@ -20,19 +20,19 @@ import * as Joi from 'joi';
         API_GTAEWAY_PORT: Joi.number().required(),
         REDIS_URL: Joi.string().required(),
         REDIS_TTL: Joi.number().required(),
-        THROTTLE_TTL: Joi.number().default(60),
-        THROTTLE_LIMIT: Joi.number().default(10),
+        // THROTTLE_TTL: Joi.number().default(60),
+        // THROTTLE_LIMIT: Joi.number().default(10),
       }),
     }),
 
-    ThrottlerModule.forRootAsync({
-      imports: [ConfigModule],
-      inject: [ConfigService],
-       useFactory: (configService: ConfigService) => ({
-    ttl: configService.get<number>('THROTTLE_TTL') || 60,
-    limit: configService.get<number>('THROTTLE_LIMIT') || 10,
-  }),
-    }),
+  //   ThrottlerModule.forRootAsync({
+  //     imports: [ConfigModule],
+  //     inject: [ConfigService],
+  //      useFactory: (configService: ConfigService) => ({
+  //   ttl: configService.get<number>('THROTTLE_TTL') || 60,
+  //   limit: configService.get<number>('THROTTLE_LIMIT') || 10,
+  // }),
+    // }),
 
     SubmissionModule,
     CheckStatusModule,
@@ -41,11 +41,11 @@ import * as Joi from 'joi';
   ],
   providers: [
     RequestMiddleware,
-    {
-      provide: APP_GUARD,
-      useClass: GlobalRateLimitGuard,
+    // {
+    //   provide: APP_GUARD,
+    //   useClass: GlobalRateLimitGuard,
 
-    },
+    // },
   ],
 })
 export class ApiGatewayModule {}
