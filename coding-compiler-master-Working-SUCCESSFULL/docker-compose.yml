@@ -71,7 +71,6 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     networks:
       - backend
-    restart: always
 
 networks:
   backend:
