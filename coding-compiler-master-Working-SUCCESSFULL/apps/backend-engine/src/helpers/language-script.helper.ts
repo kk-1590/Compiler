@@ -25,8 +25,8 @@ export class ScriptGenerator {
       extension   : ".cpp",
     },
     JAVA: {
-      compilation : "javac main.java",
-      execution   : "java main",
+      compilation : "javac Main.java",
+      execution   : "java Main",
       extension   : ".java",
     },
     C: {
