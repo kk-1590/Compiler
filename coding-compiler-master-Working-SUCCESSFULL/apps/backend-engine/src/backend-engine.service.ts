@@ -43,7 +43,8 @@ export class BackendEngineService {
     this.logger.info("DATA CACHED");
     const { basePath, submissionPath, resultPath } = this.dirService.getAndCreateFoldersForExecution();
     this.dirService.writeTestCases(decodeBase64ArrayOfStrings(execute.input_array));
-    this.dirService.writeFileWithName(decodeBase64String(execute.source_code), `main${languageScript.getFileExtension()}`);
+    if(languageScript.getFileExtension().includes('.java')) this.dirService.writeFileWithName(decodeBase64String(execute.source_code), `Main${languageScript.getFileExtension()}`);
+    else this.dirService.writeFileWithName(decodeBase64String(execute.source_code), `main${languageScript.getFileExtension()}`);
     const workingDir: string = "/compiler";
     const containerName: string = `online-compiler-${execute.submission_id}-0`;
     const containerId = await this.dockerService.createContainer(languageScript.getDockerImageName(), containerName, workingDir);
