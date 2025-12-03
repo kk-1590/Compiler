@@ -11,25 +11,10 @@ export class DockerService {
   private readonly docker: Dockerode;
   private readonly dockerSimple: { getContainer: (arg0: string) => any; };
   
-  // constructor() {
-  //   this.docker = new Dockerode();
-  //   this.dockerSimple = new DockerodeSimple();
-  // }
-
   constructor() {
-  this.docker = new Dockerode({
-    socketPath: '/var/run/docker.sock',
-    version: '1.52' // match your host Docker API version
-  });
-
-  this.dockerSimple = new DockerodeSimple({
-    dockerOptions: {
-      socketPath: '/var/run/docker.sock',
-      version: '1.52'
-    }
-  });
-}
-
+    this.docker = new Dockerode();
+    this.dockerSimple = new DockerodeSimple();
+  }
 
   async createContainer(image: string, name: string, workingDir : string): Promise<string> {
     const defaultConfig : Dockerode.ContainerCreateOptions = {
