@@ -38,7 +38,12 @@ export class ScriptGenerator {
       compilation : null,
       execution   : "python main.py",
       extension   : ".py",
-    }
+    },
+    CSHARP: {
+  compilation : "csc main.cs",
+  execution   : "mono main.exe",
+  extension   : ".cs",
+},
   };
 
   private isCompilationSupportedLanguage(): boolean {
@@ -64,7 +69,7 @@ export class ScriptGenerator {
 
   private getOutputFileSizeLimit(): string {
     // This is equals to 10 MB (MegaBytes) (10 * 1024)
-    return this.configService.get<string>('MEMORY_LIMIT') || "10240";
+    return this.configService.get<string>('MEMORY_LIMIT') || "40960";
   }
 
   public getFileExtension(): string {
@@ -83,6 +88,8 @@ export class ScriptGenerator {
         return imageNameFromConfig || "python";
       case 'C':
         return imageNameFromConfig || "clang";
+      case 'CSHARP':
+        return imageNameFromConfig || "csharp";
     }
   }
   

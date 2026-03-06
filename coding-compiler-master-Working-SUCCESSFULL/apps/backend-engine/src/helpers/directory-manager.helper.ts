@@ -38,7 +38,7 @@ export class DirectoryManager {
   writeTestCases(fileContents: string[]) {
     for (let i = 0; i < fileContents.length; i++) {
       const filePath = `${this.submissionfolderPath}/testcase${i+1}.in`;
-      writeFileSync(filePath, fileContents[i]);
+      writeFileSync(filePath, fileContents[i] + "\n");
     }
     this.logger.debug("TEST CASES ARE WRITTEN");
   }

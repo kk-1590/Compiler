@@ -15,6 +15,7 @@ enum ProgrammingLanguages {
   JAVA    @map("openjdk")
   PYTHON3 @map("python")
   C       @map("c")
+  CSHARP  @map("csharp")
   @@map("programming_languages")
 }
 

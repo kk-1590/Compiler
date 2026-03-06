@@ -1,5 +1,5 @@
 -- CreateEnum
-CREATE TYPE "programming_languages" AS ENUM ('cpp', 'java', 'python3', 'c');
+CREATE TYPE "programming_languages" AS ENUM ('cpp', 'java', 'python3', 'c', 'csharp');
 
 -- CreateEnum
 CREATE TYPE "submission_status" AS ENUM ('created', 'in_process', 'success', 'failure');

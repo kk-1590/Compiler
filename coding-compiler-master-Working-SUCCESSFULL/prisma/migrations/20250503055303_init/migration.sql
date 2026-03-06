@@ -6,7 +6,7 @@
 */
 -- AlterEnum
 BEGIN;
-CREATE TYPE "programming_languages_new" AS ENUM ('cpp', 'openjdk', 'python', 'c');
+CREATE TYPE "programming_languages_new" AS ENUM ('cpp', 'openjdk', 'python', 'c', 'csharp');
 ALTER TABLE "execution_submissions" ALTER COLUMN "programming_language" TYPE "programming_languages_new" USING ("programming_language"::text::"programming_languages_new");
 ALTER TYPE "programming_languages" RENAME TO "programming_languages_old";
 ALTER TYPE "programming_languages_new" RENAME TO "programming_languages";
